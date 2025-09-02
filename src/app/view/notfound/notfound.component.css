@@ -1,0 +1,43 @@
+.example-spacer {
+  flex: 1 1 auto;
+}
+
+.banner {
+  overflow: hidden;
+  background-color: #f7f7f7;
+  height: calc(100vh - 64px);
+  box-sizing: border-box;
+  padding: 30px;
+}
+
+.oops {
+  color: #f44336;
+}
+
+.inf {
+  font-size: 10em;
+  margin-left: -0.5em;
+}
+
+.banner h1 {
+  font-size: 4em;
+}
+
+.banner h4 {
+  font-size: 2.5em;
+}
+
+@media (max-width: 480px) {
+  .inf {
+    font-size: 5em;
+    margin-left: -0.5em;
+  }
+  .banner h1 {
+    font-size: 2.5em;
+    text-align: center;
+  }
+  .banner h4 {
+    font-size:1.7em;
+    text-align: center;
+  }
+}

@@ -1,0 +1,39 @@
+<div class="wrapper" fxLayout="row" fxLayoutAlign="center center">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title class="text-center">Sign In - Distribution Management System</mat-card-title>
+    </mat-card-header>
+    <form [formGroup]="loginForm">
+      <mat-card-content>
+        <div fxLayout="column" fxLayoutAlign="start stretch">
+          <mat-form-field class="example-full-width">
+            <mat-label>Username</mat-label>
+            <input matInput name="username" required placeholder="Enter Username" formControlName="username">
+            <mat-icon matSuffix>account_circle</mat-icon>
+            <mat-error *ngIf="
+            loginFormControls.username.touched &&
+            loginFormControls.username.errors?.required
+            ">
+              Username is required</mat-error>
+          </mat-form-field>
+          <mat-form-field class="example-full-width">
+            <mat-label>Password</mat-label>
+            <input type="password" name="password" matInput required placeholder="Enter Password" formControlName="password">
+            <mat-icon matSuffix>lock</mat-icon>
+            <mat-error *ngIf="
+            loginFormControls.password.touched &&
+            loginFormControls.password.errors?.required
+            ">
+              Password is required</mat-error>
+          </mat-form-field>
+        </div>
+        <div>
+          <re-captcha (resolved)="resolved($event)" siteKey="6Lez-JccAAAAAHNABPNxH0QbQCR8H7JF_kUU1Twm"></re-captcha>
+        </div>
+      </mat-card-content>
+      <div fxLayout="row" fxLayoutAlign="end center">
+        <button mat-raised-button [disabled]="!loginForm.valid" (click)="submitLogin($event,loginForm)" color="accent">Login</button>
+      </div>
+    </form>
+  </mat-card>
+</div>

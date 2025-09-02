@@ -1,0 +1,74 @@
+<div class="wrapper" fxLayout="row" fxLayoutAlign="center center">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title class="text-center">Sign In - Distribution Management System</mat-card-title>
+    </mat-card-header>
+    <form [formGroup]="loginForm">
+      <mat-card-content>
+        <div fxLayout="column" fxLayoutAlign="start stretch" fxLayoutGap="1em">
+          <mat-form-field class="example-full-width">
+            <mat-label>Username</mat-label>
+            <input matInput name="username" required placeholder="Enter Username" maxlength="45" formControlName="username">
+            <mat-icon matSuffix>account_circle</mat-icon>
+            <mat-error *ngIf="
+            loginFormControls.username.touched &&
+            loginFormControls.username.errors?.required
+            ">
+              Username is required</mat-error>
+            <mat-error *ngIf="loginFormControls.username.errors?.minlength">
+              Provide a valid username</mat-error>
+            <mat-error *ngIf="loginFormControls.username.errors?.maxlength">
+              Provide a valid username</mat-error>
+          </mat-form-field>
+          <mat-form-field class="example-full-width">
+            <mat-label>Phone</mat-label>
+            <input type="text" name="mobile" matInput required placeholder="Enter Registered Mobile No."
+              formControlName="phone" maxlength="12">
+            <mat-icon matSuffix>smartphone</mat-icon>
+            <mat-hint>Phone number should be in format 923211231231</mat-hint>
+            <mat-error *ngIf="
+            loginFormControls.phone.touched &&
+            loginFormControls.phone.errors?.required
+            ">
+              Phone number is required</mat-error>
+            <mat-error *ngIf="loginFormControls.phone.errors?.minlength">
+              Provide a valid phone number</mat-error>
+            <mat-error *ngIf="loginFormControls.phone.errors?.maxlength">
+              Provide a valid phone number</mat-error>
+              <mat-error *ngIf="
+              loginFormControls.otp.touched &&
+              loginFormControls.otp.errors?.pattern
+              ">
+                Phone Number must be 12 digits
+              </mat-error>
+          </mat-form-field>
+          <mat-form-field class="example-full-width">
+            <mat-label>OTP</mat-label>
+            <input type="text" name="password" matInput required maxlength="4" placeholder="Enter OTP" formControlName="otp">
+            <mat-icon matSuffix>developer_mode</mat-icon>
+            <mat-error *ngIf="
+            loginFormControls.otp.touched &&
+            loginFormControls.otp.errors?.required
+            ">
+              OTP is required</mat-error>
+            <mat-error *ngIf="loginFormControls.otp.errors?.minlength">
+              Provide a valid OTP</mat-error>
+            <mat-error *ngIf="loginFormControls.otp.errors?.maxlength">
+              Provide a valid OTP</mat-error>
+              <mat-error *ngIf="
+              loginFormControls.otp.touched &&
+              loginFormControls.otp.errors?.pattern
+              ">
+                OTP must be 4 digits
+              </mat-error>
+          </mat-form-field>
+        <div fxLayout="row" fxLayoutAlign="end center">
+          <button mat-raised-button [disabled]="!loginForm.valid" (click)="submitLogin($event,loginForm)"
+            color="accent">Verify OTP</button>
+        </div>
+        </div>
+      </mat-card-content>
+      </form>
+
+  </mat-card>
+</div>
